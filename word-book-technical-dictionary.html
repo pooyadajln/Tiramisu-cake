@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORD BOOK — พจนานุกรมคำศัพท์เทคนิค (จีน • พินอิน • อังกฤษ • ไทย • คำอธิบาย)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1efe9;
+      --text-main: #24262b;
+      --text-muted: #666b75;
+      --border-soft: #e3dfd5;
+      --accent: #4f6d7a;
+      --accent-soft: #e8eff2;
+      --success: #2e7d5b;
+      --success-bg: #e7f5ee;
+      --warning: #b26a00;
+      --warning-bg: #fff5e5;
+      --danger: #b83b3b;
+      --danger-bg: #fdecec;
+      --shadow-sm: 0 2px 8px rgba(36, 38, 43, 0.05);
+      --shadow-md: 0 8px 24px rgba(36, 38, 43, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: #24262b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .save-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #cfc9bc;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #3f5964;
+      border-color: #3f5964;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #236347;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #f3c6c6;
+    }
+
+    .btn-danger:hover {
+      background: #fad6d6;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12.5px;
+    }
+
+    .role-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .role-viewer {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-soft);
+    }
+
+    .role-editor {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #f2d399;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .editor-only {
+      display: none !important;
+    }
+
+    body.is-editor .editor-only {
+      display: inline-flex !important;
+    }
+
+    body.is-editor tr.editor-only,
+    body.is-editor div.editor-only {
+      display: block !important;
+    }
+
+    body.is-editor .editor-only-cell {
+      display: table-cell !important;
+    }
+
+    .editor-only-cell {
+      display: none;
+    }
+
+    /* Navigation & Controls Bar */
+    .nav-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #24262b;
+      color: #fff;
+      border-color: #24262b;
+    }
+
+    .search-box-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      font-size: 13.5px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      border-color: #24262b;
+      box-shadow: 0 0 0 1px #24262b;
+      font-weight: 700;
+    }
+
+    .cat-count {
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    /* Category Header Banner */
+    .cat-banner {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cat-banner h2 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+    }
+
+    .cat-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.85;
+    }
+
+    /* Dictionary Table */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table.dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+
+    table.dict-table th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    table.dict-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #efece6;
+      vertical-align: top;
+      font-size: 13.5px;
+    }
+
+    table.dict-table tr:hover td {
+      background: rgba(79, 109, 122, 0.035);
+    }
+
+    .col-no {
+      width: 56px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .zh-word {
+      font-family: 'Noto Sans SC', 'Sarabun', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #181a1f;
+    }
+
+    .pinyin-text {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .en-text {
+      font-weight: 600;
+      color: #2b303a;
+    }
+
+    .th-text {
+      font-weight: 600;
+      color: #1f242b;
+    }
+
+    .desc-text {
+      color: var(--text-muted);
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    .word-actions-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-main);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* Summary View Controls */
+    .summary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Pastel Category Cards Grid (Inspired by Reference Image) */
+    .pastel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .pastel-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 2px solid var(--card-border, #e5d8f0);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pastel-card-header {
+      background: var(--card-header, #f3e8ff);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px dashed rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+    }
+
+    .pastel-card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #24262b;
+    }
+
+    .pastel-card-body {
+      padding: 10px 14px;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-color: var(--card-bg, #fffefe);
+      flex: 1;
+    }
+
+    .pastel-item {
+      padding: 7px 6px;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .pastel-item:last-child {
+      border-bottom: none;
+    }
+
+    .pastel-item:hover {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .pastel-item-top {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pastel-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 22px;
+    }
+
+    .pastel-zh {
+      font-family: 'Noto Sans SC', 'Sarabun', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .pastel-py {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pastel-en {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .pastel-th {
+      font-size: 13px;
+      color: #1f242b;
+      margin-left: 28px;
+    }
+
+    /* A-Z Alphabet Bar */
+    .az-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .az-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .az-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .az-group-heading {
+      background: var(--bg-subtle) !important;
+      font-weight: 700;
+      font-size: 14px;
+      color: #24262b;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 26, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #2c3038;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    textarea.form-control {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast-msg {
+      background: #24262b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-row {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #ece8df;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    @media print {
+      .topbar, .nav-panel, .summary-toolbar, .az-bar, .editor-only, .editor-only-cell, .icon-btn, .toast-container {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-badge">WORD BOOK</span>
+        <h1 class="brand-title">พจนานุกรมคำศัพท์เทคนิค</h1>
+        <span id="save-status-badge" class="save-status">● พร้อมใช้งาน</span>
+      </div>
+
+      <div class="header-actions">
+        <span id="role-indicator" class="role-pill role-viewer">โหมดอ่านอย่างเดียว (Viewer)</span>
+
+        <button id="btn-unlock-editor" class="btn btn-primary btn-sm" onclick="openUnlockModal()">
+          ปลดล็อกโหมดแก้ไข (Editor)
+        </button>
+
+        <button class="btn btn-sm editor-only" onclick="openWordModal()">
+          + เพิ่มคำศัพท์
+        </button>
+
+        <button class="btn btn-sm editor-only" onclick="openAddCategoryModal()">
+          + เพิ่มหมวดหมู่
+        </button>
+
+        <button class="btn btn-sm" onclick="openImportModal()">
+          นำเข้า / วางรายการ
+        </button>
+
+        <button class="btn btn-sm" onclick="exportJSON()">
+          สำรอง (.JSON)
+        </button>
+
+        <button class="btn btn-sm" onclick="exportCSV()">
+          ส่งออก (.CSV)
+        </button>
+
+        <button class="btn btn-sm editor-only" onclick="openChangePasswordModal()">
+          เปลี่ยนรหัส Editor
+        </button>
+
+        <button id="btn-lock-editor" class="btn btn-sm btn-danger editor-only" onclick="lockEditorMode()">
+          ออกจากโหมด Editor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Navigation & Filter Panel -->
+    <section class="nav-panel">
+      <div class="nav-top-row">
+        <div class="tab-group">
+          <button id="tab-category" class="tab-btn active" onclick="switchMainTab('category')">
+            สมุดตามหมวดหมู่
+          </button>
+          <button id="tab-summary" class="tab-btn" onclick="switchMainTab('summary')">
+            หน้ารวม Summary (A–Z / กรอบหมวดหมู่)
+          </button>
+        </div>
+
+        <div class="search-box-wrap">
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="ค้นหาคำศัพท์ จีน, พินอิน, อังกฤษ, ไทย หรือคำอธิบาย..."
+            oninput="renderCurrentView()"
+          />
+          <button class="btn btn-sm" onclick="clearSearch()">ล้าง</button>
+        </div>
+      </div>
+
+      <div id="category-chips" class="category-chips"></div>
+    </section>
+
+    <!-- View 1: Category Dictionary View -->
+    <section id="view-category">
+      <div id="category-banner" class="cat-banner"></div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="dict-table">
+            <thead>
+              <tr id="dict-table-head">
+                <th class="col-no">NO.</th>
+                <th>ภาษาจีน (中文)</th>
+                <th>พินอิน (Pinyin)</th>
+                <th>ภาษาอังกฤษ (English)</th>
+                <th>ภาษาไทย</th>
+                <th>คำอธิบายเพิ่มเติม</th>
+                <th class="editor-only-cell" style="width: 110px;">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="dict-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Summary View (Pastel Cards or A-Z Master List) -->
+    <section id="view-summary" style="display: none;">
+      <div class="summary-toolbar">
+        <div class="mode-switch">
+          <button id="mode-cards-btn" class="mode-btn active" onclick="switchSummaryMode('cards')">
+            มุมมองแยกกรอบหมวดหมู่ (พาสเทล)
+          </button>
+          <button id="mode-az-btn" class="mode-btn" onclick="switchSummaryMode('az')">
+            มุมมองรวมเรียง A–Z ทุกหมวด
+          </button>
+        </div>
+
+        <div id="az-sort-options" style="display: none; align-items: center; gap: 8px;">
+          <label for="az-sort-field" style="font-size: 13px; font-weight: 600;">เรียงตาม:</label>
+          <select id="az-sort-field" class="form-control" style="width: auto; padding: 6px 10px;" onchange="renderCurrentView()">
+            <option value="en">ภาษาอังกฤษ (A–Z)</option>
+            <option value="pinyin">พินอิน (A–Z)</option>
+            <option value="zh">ภาษาจีน (中文)</option>
+            <option value="th">ภาษาไทย</option>
+          </select>
+        </div>
+
+        <div id="summary-stats" style="font-size: 13px; color: var(--text-muted); font-weight: 600;"></div>
+      </div>
+
+      <div id="az-jump-bar" class="az-bar" style="display: none;"></div>
+      <div id="summary-cards-container" class="pastel-grid"></div>
+      <div id="summary-az-container" class="table-card" style="display: none;">
+        <div class="table-responsive">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th class="col-no">NO.</th>
+                <th>ภาษาจีน (中文)</th>
+                <th>พินอิน (Pinyin)</th>
+                <th>ภาษาอังกฤษ (English)</th>
+                <th>ภาษาไทย</th>
+                <th>หมวดหมู่</th>
+                <th>คำอธิบายเพิ่มเติม</th>
+              </tr>
+            </thead>
+            <tbody id="summary-az-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Unlock Editor -->
+  <div id="unlock-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3>ปลดล็อกโหมดแก้ไข (Editor)</h3>
+        <button class="btn btn-sm" onclick="closeModal('unlock-modal')">✕</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 0;">
+        ผู้ที่เปิดลิงก์ทั่วไปจะอ่านได้อย่างเดียว กรุณาป้อนรหัสผ่าน Editor เพื่อเพิ่ม แก้ไข หรือจัดการหมวดหมู่
+        <br><small>(รหัสผ่านเริ่มต้น: <strong>1234</strong>)</small>
+      </p>
+      <div class="form-group">
+        <label for="editor-password-input">รหัสผ่าน Editor</label>
+        <input id="editor-password-input" type="password" class="form-control" placeholder="กรอกรหัสผ่าน..." onkeydown="if(event.key==='Enter') verifyEditorPassword()" />
+      </div>
+      <div id="unlock-error" style="color: var(--danger); font-size: 13px; display: none;">รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้งครับ</div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('unlock-modal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="verifyEditorPassword()">ปลดล็อก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Change Password -->
+  <div id="password-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3>เปลี่ยนรหัสผ่าน Editor</h3>
+        <button class="btn btn-sm" onclick="closeModal('password-modal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="new-editor-password">รหัสผ่านใหม่</label>
+        <input id="new-editor-password" type="password" class="form-control" placeholder="อย่างน้อย 4 ตัวอักษร" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('password-modal')">ยกเลิก</button>
+        <button class="btn btn-success" onclick="saveNewPassword()">บันทึกรหัสผ่านใหม่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Word -->
+  <div id="word-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="word-modal-title">เพิ่มคำศัพท์ใหม่</h3>
+        <button class="btn btn-sm" onclick="closeModal('word-modal')">✕</button>
+      </div>
+      <input type="hidden" id="edit-word-id" />
+      <div class="form-group">
+        <label for="word-category">หมวดหมู่ *</label>
+        <select id="word-category" class="form-control"></select>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="word-zh">ภาษาจีน (中文) *</label>
+          <input id="word-zh" type="text" class="form-control" placeholder="เช่น 焊接 / 良率" />
+        </div>
+        <div class="form-group">
+          <label for="word-pinyin">พินอิน (Pinyin)</label>
+          <input id="word-pinyin" type="text" class="form-control" placeholder="เช่น hànjiē / liánglǜ" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="word-en">ภาษาอังกฤษ (English)</label>
+          <input id="word-en" type="text" class="form-control" placeholder="เช่น Soldering / Yield Rate" />
+        </div>
+        <div class="form-group">
+          <label for="word-th">ภาษาไทย *</label>
+          <input id="word-th" type="text" class="form-control" placeholder="เช่น การบัดกรี / อัตราผลผลิตที่ดี" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="word-desc">คำอธิบายเพิ่มเติม / บริบทการใช้งาน</label>
+        <textarea id="word-desc" class="form-control" placeholder="อธิบายรายละเอียดทางเทคนิค ตัวอย่างการใช้งาน หรือข้อควรระวังสำหรับผู้ที่ไม่รู้ภาษาจีน..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('word-modal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveWord()">บันทึกคำศัพท์</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Category -->
+  <div id="category-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="category-modal-title">เพิ่มหมวดหมู่ใหม่</h3>
+        <button class="btn btn-sm" onclick="closeModal('category-modal')">✕</button>
+      </div>
+      <input type="hidden" id="edit-category-id" />
+      <div class="form-group">
+        <label for="cat-name">ชื่อหมวดหมู่ *</label>
+        <input id="cat-name" type="text" class="form-control" placeholder="เช่น กระบวนการผลิต / มาตรฐานคุณภาพ / เครื่องมือวัด" />
+      </div>
+      <div class="form-group">
+        <label for="cat-desc">คำอธิบายหมวดหมู่</label>
+        <input id="cat-desc" type="text" class="form-control" placeholder="รายละเอียดสั้นๆ ของหมวดหมู่นี้" />
+      </div>
+      <div class="form-group">
+        <label for="cat-theme">โทนสีสมุดพาสเทล</label>
+        <select id="cat-theme" class="form-control">
+          <option value="lavender">ม่วงพาสเทล (Lavender)</option>
+          <option value="mint">เขียวมิ้นต์พาสเทล (Mint)</option>
+          <option value="peach">พีช / ส้มอ่อนพาสเทล (Peach)</option>
+          <option value="sky">ฟ้าพาสเทล (Sky Blue)</option>
+          <option value="rose">ชมพูพาสเทล (Rose Pink)</option>
+          <option value="lemon">เหลืองครีมพาสเทล (Cream Lemon)</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-delete-cat" class="btn btn-danger" style="margin-right: auto; display: none;" onclick="deleteCurrentEditingCategory()">ลบหมวดหมู่นี้</button>
+        <button class="btn" onclick="closeModal('category-modal')">ยกเลิก</button>
+        <button class="btn btn-primary" onclick="saveCategory()">บันทึกหมวดหมู่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import / Paste Words -->
+  <div id="import-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>นำเข้าคำศัพท์ / วางรายการจากไฟล์เดิม</h3>
+        <button class="btn btn-sm" onclick="closeModal('import-modal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="import-target-cat">จัดเข้าหมวดหมู่</label>
+          <select id="import-target-cat" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label for="import-file">หรือเลือกไฟล์ (.csv / .txt / .json)</label>
+          <input id="import-file" type="file" class="form-control" accept=".csv,.txt,.json" onchange="handleImportFile(event)" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="import-raw-text">
+          วางรายการคำศัพท์ (คั่นด้วยเครื่องหมายจุลภาค <code>,</code> เซมิโคลอน <code>;</code> หรือ Tab จาก Excel):
+          <br><small>ลำดับคอลัมน์: <code>ภาษาจีน, พินอิน, ภาษาอังกฤษ, ภาษาไทย, คำอธิบาย</code></small>
+        </label>
+        <textarea id="import-raw-text" class="form-control" style="min-height: 130px;" placeholder="ตัวอย่าง:&#10;焊接, hànjiē, Soldering, การบัดกรี, การเชื่อมต่อชิ้นส่วนอิเล็กทรอนิกส์ด้วยโลหะบัดกรี&#10;公差, gōngchā, Tolerance, ค่าพิกัดความเผื่อ, ช่วงค่าที่ยอมรับได้ตามแบบทางวิศวกรรม"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('import-modal')">ยกเลิก</button>
+        <button class="btn btn-success" onclick="processBulkImport()">นำเข้าคำศัพท์</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Word Detail -->
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 id="detail-zh" style="font-size: 22px;"></h3>
+        <button class="btn btn-sm" onclick="closeModal('detail-modal')">✕</button>
+      </div>
+      <div id="detail-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeModal('detail-modal')">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    const STORAGE_KEY = 'wordbook_technical_dict_v1';
+    const DEFAULT_EDITOR_PASS = '1234';
+
+    const THEMES = {
+      lavender: { header: '#efe5fd', bg: '#fcfaff', border: '#d8c5f2', banner: '#f5eeff' },
+      mint:     { header: '#dff5ec', bg: '#f9fffc', border: '#b8e5d2', banner: '#ebfaf3' },
+      peach:    { header: '#ffe8d6', bg: '#fffdfb', border: '#f5cca9', banner: '#fff2e6' },
+      sky:      { header: '#dff0ff', bg: '#fafdff', border: '#b8daf7', banner: '#ecf6ff' },
+      rose:     { header: '#ffe2eb', bg: '#fffafb', border: '#f5bfd0', banner: '#fff0f5' },
+      lemon:    { header: '#fff6cc', bg: '#fffef8', border: '#f0df95', banner: '#fff9e0' }
+    };
+
+    const INITIAL_DATA = {
+      editorPassword: DEFAULT_EDITOR_PASS,
+      categories: [
+        {
+          id: 'cat-general',
+          name: 'คำศัพท์เทคนิคทั่วไป',
+          desc: 'คำศัพท์พื้นฐานที่ใช้ร่วมกันในโรงงานและงานวิศวกรรม',
+          theme: 'lavender'
+        },
+        {
+          id: 'cat-quality',
+          name: 'คุณภาพและการตรวจสอบ (QA/QC)',
+          desc: 'มาตรฐานการตรวจสอบ ข้อบกพร่อง และเอกสารคุณภาพ',
+          theme: 'mint'
+        },
+        {
+          id: 'cat-process',
+          name: 'กระบวนการและเครื่องจักร',
+          desc: 'ขั้นตอนการผลิต พารามิเตอร์ และอุปกรณ์การผลิต',
+          theme: 'sky'
+        }
+      ],
+      words: [
+        {
+          id: 'w-1',
+          categoryId: 'cat-quality',
+          zh: '良率',
+          pinyin: 'liánglǜ',
+          en: 'Yield Rate',
+          th: 'อัตราผลผลิตที่ดี / อัตราผ่านเกณฑ์',
+          desc: 'สัดส่วนของชิ้นงานที่ผลิตได้ถูกต้องตามมาตรฐานเทียบกับจำนวนงานทั้งหมด'
+        },
+        {
+          id: 'w-2',
+          categoryId: 'cat-quality',
+          zh: '不良品',
+          pinyin: 'bùliángpǐn',
+          en: 'Defective Product / NG',
+          th: 'ของเสีย / ชิ้นงานไม่ผ่านเกณฑ์',
+          desc: 'ชิ้นงานที่มีตำหนิหรือคุณสมบัติไม่ตรงตามสเปกที่กำหนด'
+        },
+        {
+          id: 'w-3',
+          categoryId: 'cat-process',
+          zh: '公差',
+          pinyin: 'gōngchā',
+          en: 'Tolerance',
+          th: 'ค่าพิกัดความเผื่อ',
+          desc: 'ช่วงความคลาดเคลื่อนสูงสุดและต่ำสุดที่อนุญาตให้เกิดขึ้นได้ในงานผลิตหรือการวัด'
+        },
+        {
+          id: 'w-4',
+          categoryId: 'cat-general',
+          zh: '作业指导书',
+          pinyin: 'zuòyè zhǐdǎoshū',
+          en: 'Work Instruction (WI)',
+          th: 'ใบสั่งงาน / คู่มือปฏิบัติงาน',
+          desc: 'เอกสารอธิบายขั้นตอนการทำงานอย่างละเอียดเพื่อให้ปฏิบัติได้เป็นมาตรฐานเดียวกัน'
+        }
+      ]
+    };
+
+    let state = loadState();
+    let isEditor = false;
+    let activeTab = 'category';
+    let activeCategoryId = state.categories[0]?.id || 'cat-general';
+    let summaryMode = 'cards';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.words)) {
+            return {
+              editorPassword: parsed.editorPassword || DEFAULT_EDITOR_PASS,
+              categories: parsed.categories,
+              words: parsed.words
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read from localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function saveState(customLabel) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const badge = document.getElementById('save-status-badge');
+        if (badge) {
+          badge.textContent = `● ${customLabel || 'บันทึกแล้ว'} (${now})`;
+        }
+      } catch (e) {
+        showToast('ไม่สามารถบันทึกลงเบราว์เซอร์ได้');
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function speakText(text, lang) {
+      if (!text || !('speechSynthesis' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        showToast(`คัดลอก "${text}" แล้ว`);
+      }).catch(() => {
+        showToast('คัดลอกข้อความเรียบร้อย');
+      });
+    }
+
+    // Editor Auth
+    function openUnlockModal() {
+      document.getElementById('editor-password-input').value = '';
+      document.getElementById('unlock-error').style.display = 'none';
+      document.getElementById('unlock-modal').classList.add('open');
+      setTimeout(() => document.getElementById('editor-password-input').focus(), 50);
+    }
+
+    function verifyEditorPassword() {
+      const input = document.getElementById('editor-password-input').value;
+      if (input === state.editorPassword) {
+        isEditor = true;
+        document.body.classList.add('is-editor');
+        updateRoleUI();
+        closeModal('unlock-modal');
+        renderCurrentView();
+        showToast('ปลดล็อกโหมด Editor แล้ว');
+      } else {
+        document.getElementById('unlock-error').style.display = 'block';
+      }
+    }
+
+    function lockEditorMode() {
+      isEditor = false;
+      document.body.classList.remove('is-editor');
+      updateRoleUI();
+      renderCurrentView();
+      showToast('กลับสู่โหมดอ่านอย่างเดียว (Viewer)');
+    }
+
+    function updateRoleUI() {
+      const pill = document.getElementById('role-indicator');
+      const unlockBtn = document.getElementById('btn-unlock-editor');
+      if (isEditor) {
+        pill.textContent = 'โหมดแก้ไข (Editor)';
+        pill.className = 'role-pill role-editor';
+        unlockBtn.style.display = 'none';
+      } else {
+        pill.textContent = 'โหมดอ่านอย่างเดียว (Viewer)';
+        pill.className = 'role-pill role-viewer';
+        unlockBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function openChangePasswordModal() {
+      if (!isEditor) return;
+      document.getElementById('new-editor-password').value = '';
+      document.getElementById('password-modal').classList.add('open');
+    }
+
+    function saveNewPassword() {
+      const val = document.getElementById('new-editor-password').value.trim();
+      if (val.length < 4) {
+        showToast('กรุณากำหนดรหัสผ่านอย่างน้อย 4 ตัวอักษร');
+        return;
+      }
+      state.editorPassword = val;
+      saveState('อัปเดตรหัสผ่านแล้ว');
+      closeModal('password-modal');
+      showToast('บันทึกรหัสผ่าน Editor ใหม่เรียบร้อย');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Navigation & Filtering
+    function switchMainTab(tab) {
+      activeTab = tab;
+      document.getElementById('tab-category').classList.toggle('active', tab === 'category');
+      document.getElementById('tab-summary').classList.toggle('active', tab === 'summary');
+      document.getElementById('view-category').style.display = tab === 'category' ? 'block' : 'none';
+      document.getElementById('view-summary').style.display = tab === 'summary' ? 'block' : 'none';
+      renderCurrentView();
+    }
+
+    function selectCategory(catId) {
+      activeCategoryId = catId;
+      if (activeTab !== 'category') {
+        switchMainTab('category');
+      } else {
+        renderCurrentView();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      renderCurrentView();
+    }
+
+    function switchSummaryMode(mode) {
+      summaryMode = mode;
+      document.getElementById('mode-cards-btn').classList.toggle('active', mode === 'cards');
+      document.getElementById('mode-az-btn').classList.toggle('active', mode === 'az');
+      document.getElementById('az-sort-options').style.display = mode === 'az' ? 'inline-flex' : 'none';
+      document.getElementById('az-jump-bar').style.display = mode === 'az' ? 'flex' : 'none';
+      document.getElementById('summary-cards-container').style.display = mode === 'cards' ? 'grid' : 'none';
+      document.getElementById('summary-az-container').style.display = mode === 'az' ? 'block' : 'none';
+      renderCurrentView();
+    }
+
+    function getSearchQuery() {
+      return (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+    }
+
+    function matchesSearch(word, q) {
+      if (!q) return true;
+      const hay = [word.zh, word.pinyin, word.en, word.th, word.desc].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    }
+
+    function getCategoryById(id) {
+      return state.categories.find(c => c.id === id) || state.categories[0] || {
+        id: 'cat-general',
+        name: 'ทั่วไป',
+        desc: '',
+        theme: 'lavender'
+      };
+    }
+
+    function renderCategoryChips() {
+      const wrap = document.getElementById('category-chips');
+      const q = getSearchQuery();
+      wrap.innerHTML = '';
+
+      state.categories.forEach(cat => {
+        const count = state.words.filter(w => w.categoryId === cat.id && matchesSearch(w, q)).length;
+        const theme = THEMES[cat.theme] || THEMES.lavender;
+        const btn = document.createElement('button');
+        btn.className = `cat-chip ${activeTab === 'category' && activeCategoryId === cat.id ? 'active' : ''}`;
+        btn.style.background = theme.banner;
+        btn.onclick = () => selectCategory(cat.id);
+        btn.innerHTML = `<span>${escapeHtml(cat.name)}</span><span class="cat-count">${count}</span>`;
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderCurrentView() {
+      if (!state.categories.some(c => c.id === activeCategoryId) && state.categories.length > 0) {
+        activeCategoryId = state.categories[0].id;
+      }
+      renderCategoryChips();
+      if (activeTab === 'category') {
+        renderCategoryView();
+      } else {
+        renderSummaryView();
+      }
+    }
+
+    function renderCategoryView() {
+      const cat = getCategoryById(activeCategoryId);
+      const theme = THEMES[cat.theme] || THEMES.lavender;
+      const q = getSearchQuery();
+
+      const banner = document.getElementById('category-banner');
+      banner.style.background = theme.banner;
+      banner.style.borderColor = theme.border;
+
+      banner.innerHTML = `
+        <div>
+          <h2>${escapeHtml(cat.name)}</h2>
+          <p>${escapeHtml(cat.desc || 'หมวดหมู่คำศัพท์เทคนิค')}</p>
+        </div>
+        <div class="editor-only" style="gap: 8px;">
+          <button class="btn btn-sm" onclick="openEditCategoryModal('${cat.id}')">แก้ไขชื่อ / สีหมวดหมู่</button>
+          <button class="btn btn-sm btn-primary" onclick="openWordModal(null, '${cat.id}')">+ เพิ่มคำในหมวดนี้</button>
+        </div>
+      `;
+
+      const theadRow = document.getElementById('dict-table-head');
+      theadRow.querySelectorAll('th').forEach(th => {
+        if (!th.classList.contains('editor-only-cell')) {
+          th.style.background = theme.header;
+        }
+      });
+
+      const words = state.words.filter(w => w.categoryId === cat.id && matchesSearch(w, q));
+      const tbody = document.getElementById('dict-table-body');
+
+      if (words.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              ${q ? 'ไม่พบคำศัพท์ที่ตรงกับคำค้นหาในหมวดหมู่นี้' : 'ยังไม่มีคำศัพท์ในหมวดหมู่นี้'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = words.map((w, idx) => `
+        <tr>
+          <td class="col-no">${idx + 1}</td>
+          <td>
+            <div class="zh-word">${escapeHtml(w.zh)}</div>
+            <div class="word-actions-inline">
+              <button class="icon-btn" title="ฟังเสียงภาษาจีน" onclick="speakText('${escapeJs(w.zh)}', 'zh-CN')">🔊 จีน</button>
+              <button class="icon-btn" title="คัดลอกคำศัพท์" onclick="copyText('${escapeJs(w.zh)}')">คัดลอก</button>
+            </div>
+          </td>
+          <td><span class="pinyin-text">${escapeHtml(w.pinyin || '-')}</span></td>
+          <td>
+            <div class="en-text">${escapeHtml(w.en || '-')}</div>
+            ${w.en ? `<div class="word-actions-inline"><button class="icon-btn" title="ฟังเสียงภาษาอังกฤษ" onclick="speakText('${escapeJs(w.en)}', 'en-US')">🔊 EN</button></div>` : ''}
+          </td>
+          <td><span class="th-text">${escapeHtml(w.th)}</span></td>
+          <td><div class="desc-text">${escapeHtml(w.desc || '-')}</div></td>
+          <td class="editor-only-cell">
+            <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+              <button class="icon-btn" onclick="openWordModal('${w.id}')">แก้ไข</button>
+              <button class="icon-btn" style="color: var(--danger);" onclick="deleteWord('${w.id}')">ลบ</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSummaryView() {
+      const q = getSearchQuery();
+      const filteredAll = state.words.filter(w => matchesSearch(w, q));
+      document.getElementById('summary-stats').textContent =
+        `ทั้งหมด ${filteredAll.length} คำ จาก ${state.categories.length} หมวดหมู่`;
+
+      if (summaryMode === 'cards') {
+        renderPastelCardsSummary(q);
+      } else {
+        renderAZSummary(filteredAll);
+      }
+    }
+
+    function renderPastelCardsSummary(q) {
+      const container = document.getElementById('summary-cards-container');
+      container.innerHTML = state.categories.map(cat => {
+        const theme = THEMES[cat.theme] || THEMES.lavender;
+        const items = state.words.filter(w => w.categoryId === cat.id && matchesSearch(w, q));
+
+        const listHtml = items.length > 0
+          ? items.map((w, idx) => `
+              <div class="pastel-item" onclick="openDetailModal('${w.id}')">
+                <div class="pastel-item-top">
+                  <span class="pastel-num">${idx + 1}.</span>
+                  <span class="pastel-zh">${escapeHtml(w.zh)}</span>
+                  ${w.pinyin ? `<span class="pastel-py">[${escapeHtml(w.pinyin)}]</span>` : ''}
+                  ${w.en ? `<span class="pastel-en">• ${escapeHtml(w.en)}</span>` : ''}
+                </div>
+                <div class="pastel-th">${escapeHtml(w.th)}</div>
+              </div>
+            `).join('')
+          : `<div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 13px;">ไม่มีคำศัพท์</div>`;
+
+        return `
+          <div class="pastel-card" style="--card-header: ${theme.header}; --card-bg: ${theme.bg}; --card-border: ${theme.border};">
+            <div class="pastel-card-header" onclick="selectCategory('${cat.id}')">
+              <h3 class="pastel-card-title">${escapeHtml(cat.name)}</h3>
+              <span class="cat-count">${items.length} คำ</span>
+            </div>
+            <div class="pastel-card-body">
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getSortKey(word, field) {
+      const raw = (word[field] || word.en || word.pinyin || word.zh || word.th || '').trim();
+      return raw;
+    }
+
+    function renderAZSummary(words) {
+      const field = document.getElementById('az-sort-field').value || 'en';
+      const sorted = [...words].sort((a, b) => {
+        const ka = getSortKey(a, field);
+        const kb = getSortKey(b, field);
+        return ka.localeCompare(kb, undefined, { sensitivity: 'base' });
+      });
+
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const jumpBar = document.getElementById('az-jump-bar');
+      jumpBar.innerHTML = letters.map(ch =>
+        `<button class="az-btn" onclick="jumpToLetter('${ch}')">${ch}</button>`
+      ).join('');
+
+      const tbody = document.getElementById('summary-az-body');
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">ไม่พบคำศัพท์</td></tr>`;
+        return;
+      }
+
+      let currentLetter = '';
+      let rowsHtml = '';
+      let counter = 0;
+
+      sorted.forEach(w => {
+        const keyStr = getSortKey(w, field);
+        const firstChar = keyStr.charAt(0).toUpperCase();
+        const groupLabel = /[A-Z]/.test(firstChar) ? firstChar : '#';
+
+        if (groupLabel !== currentLetter) {
+          currentLetter = groupLabel;
+          rowsHtml += `
+            <tr id="az-group-${groupLabel}">
+              <td colspan="7" class="az-group-heading">${groupLabel}</td>
+            </tr>
+          `;
+        }
+
+        counter += 1;
+        const cat = getCategoryById(w.categoryId);
+        rowsHtml += `
+          <tr onclick="openDetailModal('${w.id}')" style="cursor: pointer;">
+            <td class="col-no">${counter}</td>
+            <td><span class="zh-word">${escapeHtml(w.zh)}</span></td>
+            <td><span class="pinyin-text">${escapeHtml(w.pinyin || '-')}</span></td>
+            <td><span class="en-text">${escapeHtml(w.en || '-')}</span></td>
+            <td><span class="th-text">${escapeHtml(w.th)}</span></td>
+            <td><span class="cat-chip" style="padding: 3px 9px; font-size: 12px;">${escapeHtml(cat.name)}</span></td>
+            <td><div class="desc-text">${escapeHtml(w.desc || '-')}</div></td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function jumpToLetter(letter) {
+      const target = document.getElementById(`az-group-${letter}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        showToast(`ไม่มีคำศัพท์ที่ขึ้นต้นด้วย "${letter}"`);
+      }
+    }
+
+    // Category CRUD
+    function openAddCategoryModal() {
+      if (!isEditor) return;
+      document.getElementById('category-modal-title').textContent = 'เพิ่มหมวดหมู่ใหม่';
+      document.getElementById('edit-category-id').value = '';
+      document.getElementById('cat-name').value = '';
+      document.getElementById('cat-desc').value = '';
+      document.getElementById('cat-theme').value = 'lavender';
+      document.getElementById('btn-delete-cat').style.display = 'none';
+      document.getElementById('category-modal').classList.add('open');
+    }
+
+    function openEditCategoryModal(catId) {
+      if (!isEditor) return;
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+      document.getElementById('category-modal-title').textContent = 'แก้ไขหมวดหมู่';
+      document.getElementById('edit-category-id').value = cat.id;
+      document.getElementById('cat-name').value = cat.name;
+      document.getElementById('cat-desc').value = cat.desc || '';
+      document.getElementById('cat-theme').value = cat.theme || 'lavender';
+      document.getElementById('btn-delete-cat').style.display = state.categories.length > 1 ? 'inline-flex' : 'none';
+      document.getElementById('category-modal').classList.add('open');
+    }
+
+    function saveCategory() {
+      if (!isEditor) return;
+      const id = document.getElementById('edit-category-id').value;
+      const name = document.getElementById('cat-name').value.trim();
+      const desc = document.getElementById('cat-desc').value.trim();
+      const theme = document.getElementById('cat-theme').value;
+
+      if (!name) {
+        showToast('กรุณากรอกชื่อหมวดหมู่');
+        return;
+      }
+
+      if (id) {
+        const cat = state.categories.find(c => c.id === id);
+        if (cat) {
+          cat.name = name;
+          cat.desc = desc;
+          cat.theme = theme;
+        }
+        showToast('อัปเดตหมวดหมู่เรียบร้อย');
+      } else {
+        const newId = 'cat-' + Date.now();
+        state.categories.push({ id: newId, name, desc, theme });
+        activeCategoryId = newId;
+        showToast('เพิ่มหมวดหมู่ใหม่เรียบร้อย');
+      }
+
+      saveState('บันทึกหมวดหมู่แล้ว');
+      closeModal('category-modal');
+      renderCurrentView();
+    }
+
+    function deleteCurrentEditingCategory() {
+      if (!isEditor) return;
+      const id = document.getElementById('edit-category-id').value;
+      if (!id || state.categories.length <= 1) return;
+      const cat = state.categories.find(c => c.id === id);
+      if (!confirm(`ต้องการลบหมวดหมู่ "${cat?.name || ''}" ใช่หรือไม่? คำศัพท์ในหมวดนี้จะถูกย้ายไปหมวดแรกแทน`)) return;
+
+      state.categories = state.categories.filter(c => c.id !== id);
+      const fallbackId = state.categories[0].id;
+      state.words.forEach(w => {
+        if (w.categoryId === id) w.categoryId = fallbackId;
+      });
+      activeCategoryId = fallbackId;
+      saveState('ลบหมวดหมู่แล้ว');
+      closeModal('category-modal');
+      renderCurrentView();
+      showToast('ลบหมวดหมู่เรียบร้อย');
+    }
+
+    // Word CRUD
+    function populateCategorySelect(selectId, selectedId) {
+      const sel = document.getElementById(selectId);
+      sel.innerHTML = state.categories.map(c =>
+        `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
+      ).join('');
+    }
+
+    function openWordModal(wordId = null, defaultCatId = null) {
+      if (!isEditor) return;
+      const targetCat = defaultCatId || activeCategoryId || state.categories[0]?.id;
+      populateCategorySelect('word-category', targetCat);
+
+      if (wordId) {
+        const w = state.words.find(item => item.id === wordId);
+        if (!w) return;
+        document.getElementById('word-modal-title').textContent = 'แก้ไขคำศัพท์';
+        document.getElementById('edit-word-id').value = w.id;
+        document.getElementById('word-category').value = w.categoryId;
+        document.getElementById('word-zh').value = w.zh || '';
+        document.getElementById('word-pinyin').value = w.pinyin || '';
+        document.getElementById('word-en').value = w.en || '';
+        document.getElementById('word-th').value = w.th || '';
+        document.getElementById('word-desc').value = w.desc || '';
+      } else {
+        document.getElementById('word-modal-title').textContent = 'เพิ่มคำศัพท์ใหม่';
+        document.getElementById('edit-word-id').value = '';
+        document.getElementById('word-zh').value = '';
+        document.getElementById('word-pinyin').value = '';
+        document.getElementById('word-en').value = '';
+        document.getElementById('word-th').value = '';
+        document.getElementById('word-desc').value = '';
+      }
+
+      document.getElementById('word-modal').classList.add('open');
+      setTimeout(() => document.getElementById('word-zh').focus(), 50);
+    }
+
+    function saveWord() {
+      if (!isEditor) return;
+      const id = document.getElementById('edit-word-id').value;
+      const categoryId = document.getElementById('word-category').value;
+      const zh = document.getElementById('word-zh').value.trim();
+      const pinyin = document.getElementById('word-pinyin').value.trim();
+      const en = document.getElementById('word-en').value.trim();
+      const th = document.getElementById('word-th').value.trim();
+      const desc = document.getElementById('word-desc').value.trim();
+
+      if (!zh || !th) {
+        showToast('กรุณากรอกอย่างน้อย "ภาษาจีน" และ "ภาษาไทย"');
+        return;
+      }
+
+      if (id) {
+        const idx = state.words.findIndex(w => w.id === id);
+        if (idx !== -1) {
+          state.words[idx] = { ...state.words[idx], categoryId, zh, pinyin, en, th, desc };
+        }
+        showToast('อัปเดตคำศัพท์เรียบร้อย');
+      } else {
+        state.words.push({
+          id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          categoryId,
+          zh,
+          pinyin,
+          en,
+          th,
+          desc
+        });
+        activeCategoryId = categoryId;
+        showToast('เพิ่มคำศัพท์ใหม่เรียบร้อย');
+      }
+
+      saveState('บันทึกคำศัพท์แล้ว');
+      closeModal('word-modal');
+      renderCurrentView();
+    }
+
+    function deleteWord(id) {
+      if (!isEditor) return;
+      if (!confirm('ต้องการลบคำศัพท์นี้ใช่หรือไม่?')) return;
+      state.words = state.words.filter(w => w.id !== id);
+      saveState('ลบคำศัพท์แล้ว');
+      renderCurrentView();
+      showToast('ลบคำศัพท์แล้ว');
+    }
+
+    function openDetailModal(wordId) {
+      const w = state.words.find(item => item.id === wordId);
+      if (!w) return;
+      const cat = getCategoryById(w.categoryId);
+
+      document.getElementById('detail-zh').textContent = w.zh;
+      document.getElementById('detail-body').innerHTML = `
+        <div class="detail-row">
+          <div class="detail-label">หมวดหมู่</div>
+          <div class="detail-value">${escapeHtml(cat.name)}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">พินอิน (Pinyin)</div>
+          <div class="detail-value pinyin-text">${escapeHtml(w.pinyin || '-')}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">ภาษาอังกฤษ (English)</div>
+          <div class="detail-value">${escapeHtml(w.en || '-')} ${w.en ? `<button class="icon-btn" onclick="speakText('${escapeJs(w.en)}', 'en-US')">🔊 ฟังเสียง</button>` : ''}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">ภาษาไทย</div>
+          <div class="detail-value"><strong>${escapeHtml(w.th)}</strong></div>
+        </div>
+        <div class="detail-row" style="border-bottom: none;">
+          <div class="detail-label">คำอธิบายเพิ่มเติม</div>
+          <div class="detail-value desc-text">${escapeHtml(w.desc || '-')}</div>
+        </div>
+        <div style="margin-top: 8px;">
+          <button class="btn btn-sm" onclick="speakText('${escapeJs(w.zh)}', 'zh-CN')">🔊 ฟังเสียงภาษาจีน</button>
+          <button class="btn btn-sm" onclick="copyText('${escapeJs(w.zh)}')">คัดลอกคำศัพท์</button>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    // Import & Export
+    function openImportModal() {
+      populateCategorySelect('import-target-cat', activeCategoryId || state.categories[0]?.id);
+      document.getElementById('import-raw-text').value = '';
+      document.getElementById('import-file').value = '';
+      document.getElementById('import-modal').classList.add('open');
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const text = String(e.target?.result || '');
+        if (file.name.toLowerCase().endsWith('.json')) {
+          try {
+            const parsed = JSON.parse(text);
+            if (parsed && Array.isArray(parsed.words)) {
+              const targetCat = document.getElementById('import-target-cat').value;
+              let added = 0;
+              parsed.words.forEach(item => {
+                if (item.zh || item.th) {
+                  state.words.push({
+                    id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    categoryId: targetCat,
+                    zh: (item.zh || '').trim(),
+                    pinyin: (item.pinyin || '').trim(),
+                    en: (item.en || '').trim(),
+                    th: (item.th || '').trim(),
+                    desc: (item.desc || '').trim()
+                  });
+                  added++;
+                }
+              });
+              saveState('นำเข้า JSON แล้ว');
+              closeModal('import-modal');
+              renderCurrentView();
+              showToast(`นำเข้าคำศัพท์จาก JSON จำนวน ${added} คำ`);
+              return;
+            }
+          } catch (_) {}
+        }
+        document.getElementById('import-raw-text').value = text;
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function splitRowSmart(line) {
+      if (line.includes('	')) return line.split('	').map(s => s.trim());
+      if (line.includes(';')) return line.split(';').map(s => s.trim());
+      const res = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          res.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      res.push(cur.trim());
+      return res;
+    }
+
+    function processBulkImport() {
+      const targetCat = document.getElementById('import-target-cat').value;
+      const raw = document.getElementById('import-raw-text').value;
+      const lines = raw.split(/?
+/).map(l => l.trim()).filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('ไม่พบรายการคำศัพท์ที่จะนำเข้า');
+        return;
+      }
+
+      let addedCount = 0;
+      lines.forEach(line => {
+        const cols = splitRowSmart(line);
+        const zh = cols[0] || '';
+        const pinyin = cols[1] || '';
+        const en = cols[2] || '';
+        const th = cols[3] || '';
+        const desc = cols.slice(4).join(', ') || '';
+
+        if (zh || th) {
+          state.words.push({
+            id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            categoryId: targetCat,
+            zh,
+            pinyin,
+            en,
+            th,
+            desc
+          });
+          addedCount++;
+        }
+      });
+
+      if (addedCount > 0) {
+        activeCategoryId = targetCat;
+        saveState('นำเข้าคำศัพท์แล้ว');
+        closeModal('import-modal');
+        renderCurrentView();
+        showToast(`นำเข้าคำศัพท์เรียบร้อย ${addedCount} คำ`);
+      } else {
+        showToast('ไม่สามารถอ่านข้อมูลคำศัพท์ได้ กรุณาตรวจสอบรูปแบบ');
+      }
+    }
+
+    function exportJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        categories: state.categories,
+        words: state.words
+      };
+      downloadFile('word-book-backup.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      showToast('ดาวน์โหลดไฟล์สำรอง .JSON แล้ว');
+    }
+
+    function exportCSV() {
+      const headers = ['Category', 'Chinese', 'Pinyin', 'English', 'Thai', 'Description'];
+      const rows = state.words.map(w => {
+        const catName = getCategoryById(w.categoryId).name;
+        return [catName, w.zh, w.pinyin, w.en, w.th, w.desc]
+          .map(val => `"${String(val || '').replace(/"/g, '""')}"`)
+          .join(',');
+      });
+      const csvContent = '﻿' + [headers.join(','), ...rows].join('
+');
+      downloadFile('word-book-dictionary.csv', csvContent, 'text/csv;charset=utf-8');
+      showToast('ส่งออกไฟล์ .CSV สำหรับเปิดใน Excel แล้ว');
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '')
+        .replace(/\/g, '\\')
+        .replace(/'/g, "\'")
+        .replace(/
+/g, ' ');
+    }
+
+    // Initialize
+    updateRoleUI();
+    saveState('พร้อมใช้งาน');
+    renderCurrentView();
+  </script>
+</body>
+</html>
